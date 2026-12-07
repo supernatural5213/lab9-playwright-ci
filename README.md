@@ -13,3 +13,8 @@
 python -m http.server 8000 --bind 127.0.0.1
 python -m pytest -v --browser chromium
 ```
+
+## Результаты CI
+
+Workflow запускается автоматически при push и pull request; отчёт `report.xml`,
+скриншоты и trace упавших тестов, а также `server.log` сохраняются в артефакте `ui-test-results`.
