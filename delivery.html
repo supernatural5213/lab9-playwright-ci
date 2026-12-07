@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Расчёт доставки</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; }
+    label { display: block; margin-top: 12px; }
+    input, select, button { font-size: 16px; padding: 6px; margin-top: 4px; }
+    #result { margin-top: 16px; padding: 10px; background: #eef6ee; display: none; }
+    #error { margin-top: 16px; color: #b00020; display: none; }
+  </style>
+</head>
+<body>
+  <h1>Расчёт доставки</h1>
+  <form id="delivery-form">
+    <label for="amount">Сумма заказа, тг</label>
+    <input id="amount" name="amount" type="text" inputmode="numeric" data-testid="amount">
+
+    <label for="zone">Зона доставки</label>
+    <select id="zone" name="zone" data-testid="zone">
+      <option value="city">Город</option>
+      <option value="region">Область</option>
+    </select>
+
+    <div><button type="submit" data-testid="calc">Рассчитать</button></div>
+  </form>
+
+  <div id="result" data-testid="result">
+    Доставка: <span id="fee" data-testid="fee"></span> тг<br>
+    Итого: <span id="total" data-testid="total"></span> тг
+  </div>
+  <div id="error" data-testid="error"></div>
+
+  <script>
+    // Правила: сумма от 10000 тг - доставка бесплатная;
+    // иначе город (city) - 1000 тг, область (region) - 2000 тг.
+    function deliveryFee(value, zone) {
+      if (value >= 10000) {
+        return 0;
+      }
+      return zone === "city" ? 1000 : 2000;
+    }
+
+    document.getElementById("delivery-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const raw = document.getElementById("amount").value.trim();
+      const zone = document.getElementById("zone").value;
+      const result = document.getElementById("result");
+      const error = document.getElementById("error");
+      result.style.display = "none";
+      error.style.display = "none";
+
+      if (!/^\d+$/.test(raw)) {
+        error.textContent = "Введите сумму целым неотрицательным числом";
+        error.style.display = "block";
+        return;
+      }
+      const value = Number(raw);
+      const fee = deliveryFee(value, zone);
+      document.getElementById("fee").textContent = String(fee);
+      document.getElementById("total").textContent = String(value + fee);
+      result.style.display = "block";
+    });
+  </script>
+</body>
+</html>
