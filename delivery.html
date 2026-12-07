@@ -36,7 +36,7 @@
     // Правила: сумма от 10000 тг - доставка бесплатная;
     // иначе город (city) - 1000 тг, область (region) - 2000 тг.
     function deliveryFee(value, zone) {
-      if (value > 10000) {
+      if (value >= 10000) {
         return 0;
       }
       return zone === "city" ? 1000 : 2000;
